@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jackelyn &amp; Diego — Nuestra Boda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Great+Vibes&family=Libre+Baskerville:wght@400;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --verde: #465732;
+      --verde-oscuro: #2f3b21;
+      --dorado: #b89856;
+      --crema: #faf7f0;
+      --texto: #2e3328;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--crema);
+      color: var(--texto);
+      line-height: 1.65;
+    }
+    .amp { font-family: 'Libre Baskerville', Georgia, serif; font-style: normal; color: var(--dorado); }
+    .script { font-family: 'Great Vibes', cursive; color: var(--dorado); font-weight: 400; }
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    /* SOBRE CERRADO INICIAL */
+    #sobre-pantalla {
+      position: fixed; inset: 0; z-index: 9999;
+      background: radial-gradient(circle at top, #5a6d42, var(--verde-oscuro));
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px; transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #sobre-pantalla.oculto { opacity: 0; visibility: hidden; pointer-events: none; }
+    .sobre-caja {
+      width: min(380px, 92vw); background: #f5f1e6; border-radius: 14px;
+      padding: 36px 24px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,.35);
+      border: 2px solid var(--dorado);
+    }
+    .sello {
+      width: 76px; height: 76px; margin: 18px auto 14px; border-radius: 50%;
+      background: linear-gradient(135deg, #d2b676, #9b7b3c);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0,0,0,.22);
+    }
+    .btn-abrir {
+      margin-top: 14px; background: var(--verde); color: #fff; border: none;
+      padding: 14px 30px; border-radius: 999px; font-size: 0.95rem; letter-spacing: 1px;
+      cursor: pointer; font-weight: 600;
+    }
+    .btn-abrir:hover { background: var(--verde-oscuro); }
+
+    /* CONTENIDO PRINCIPAL */
+    .contenedor { max-width: 720px; margin: 0 auto; padding: 28px 18px 80px; }
+    .tarjeta {
+      background: #fff; border: 1.5px solid rgba(184,152,86,.45);
+      border-radius: 18px; padding: 34px 24px; margin-bottom: 24px;
+      text-align: center; box-shadow: 0 12px 30px rgba(46,51,40,.06);
+    }
+    h1, h2 { font-family: 'Cormorant Garamond', serif; color: var(--verde-oscuro); }
+    h1 { font-size: clamp(2.2rem, 7vw, 3.3rem); margin: 8px 0; }
+    .datos {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px; margin: 22px 0; border-top: 1px solid #e5dec9; border-bottom: 1px solid #e5dec9;
+      padding: 18px 0;
+    }
+    .arco-pase {
+      background: var(--verde); color: #fff;
+      border-radius: 180px 180px 18px 18px; padding: 44px 24px 34px;
+    }
+    .arco-pase h2 { color: var(--dorado); font-family: 'Great Vibes', cursive; font-size: 2.8rem; font-weight: 400; }
+    .cuentas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
+    .cuenta-box { background: var(--crema); border: 1px solid #e2d8be; border-radius: 12px; padding: 14px; font-size: 0.9rem; }
+    input, select {
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #cfc6b0;
+      margin-bottom: 12px; font-family: inherit;
+    }
+    .btn-wa {
+      width: 100%; background: #1fa855; color: #fff; border: none; padding: 14px;
+      border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    .btn-musica {
+      position: fixed; right: 16px; bottom: 16px; z-index: 500;
+      background: var(--verde); color: #fff; border: 2px solid var(--dorado);
+      padding: 10px 16px; border-radius: 999px; cursor: pointer; font-size: 0.85rem;
+    }
+    .organizador {
+      background: #eef1e8; border: 1px dashed var(--verde); border-radius: 14px;
+      padding: 18px; font-size: 0.86rem; text-align: left;
+    }
+    .organizador code { display: block; background: #fff; padding: 8px; border-radius: 8px; margin: 6px 0 12px; word-break: break-all; }
+  </style>
+</head>
+<body>
+
+  <!-- PANTALLA DE SOBRE CERRADO -->
+  <div id="sobre-pantalla">
+    <div class="sobre-caja">
+      <p style="letter-spacing:2px;font-size:.78rem;color:var(--verde);">INVITACIÓN DIGITAL</p>
+      <div class="sello">J <span class="amp" style="color:#fff;">&amp;</span> D</div>
+      <h2 style="font-size:1.8rem;">Jackelyn <span class="amp">&amp;</span> Diego</h2>
+      <p style="font-size:.9rem;color:#555;margin-top:6px;">07 · 03 · 2027</p>
+      <button type="button" class="btn-abrir" onclick="abrirInvitacion()">Abrir invitación</button>
+    </div>
+  </div>
+
+  <button type="button" class="btn-musica" id="btnMusica" onclick="toggleMusica()">♪ Música: OFF</button>
+
+  <main class="contenedor">
+    <section class="tarjeta">
+      <p class="serif" style="font-style:italic;font-size:1.15rem;">
+        Después de compartir tantos momentos hermosos, historias y un camino lleno de amor, hemos decidido dar el paso más importante.
+      </p>
+      <h1>Jackelyn <span class="amp">&amp;</span> Diego</h1>
+      <p style="font-size:.95rem;letter-spacing:1px;text-transform:uppercase;">
+        Nuestro matrimonio civil y religioso se realizará el
+      </p>
+      <div class="datos">
+        <div><strong>DOMINGO</strong><br>7 Marzo 2027</div>
+        <div><strong>HORA</strong><br>4:30 pm (hora exacta)</div>
+        <div><strong>CEREMONIA Y RECEPCIÓN</strong><br>Centro de Convenciones Villa Illariy, Pachacamac</div>
+      </div>
+      <p style="font-size:.92rem;color:#555;">
+        Nuestra historia: 01/11/2020 · 06/03/2021 · 06/03/2026 · 07/03/2027
+      </p>
+    </section>
+
+    <section class="tarjeta arco-pase">
+      <p style="letter-spacing:2px;font-size:.8rem;">CON CARIÑO</p>
+      <h2>Estás Invitado</h2>
+      <p style="margin:12px 0;">
+        Velada para adultos. «Se busca gente con poca vergüenza y muchas ganas de bailar para evento de alto riesgo.»
+      </p>
+      <p id="texto-pases" style="font-size:1.15rem;font-weight:600;margin-top:14px;">
+        Invitación válida para ( &nbsp; ) personas
+      </p>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Código de Vestimenta</h2>
+      <p class="serif" style="font-size:1.4rem;margin:6px 0;">Formal <span class="amp">&amp;</span> elegante</p>
+      <p style="font-size:.92rem;">Caballero: Terno · Dama: Vestido. El blanco es exclusivo de la novia; tonos claros en caballeros, para el novio.</p>
+
+      <h2 style="margin-top:24px;">Un Detalle con Cariño</h2>
+      <div class="cuentas">
+        <div class="cuenta-box">
+          <strong>BCP</strong><br>
+          Cuenta: 19121725314060<br>
+          CCI: 00219112172531406051
+        </div>
+        <div class="cuenta-box">
+          <strong>INTERBANK</strong><br>
+          Cuenta: 8983430245017<br>
+          CCI: 00389801343024501743
+        </div>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Confirmar Asistencia</h2>
+      <p style="font-size:.9rem;margin-bottom:14px;">Envío directo por WhatsApp al <strong>969 423 027</strong></p>
+      <input type="text" id="nombreInvitado" placeholder="Tu nombre y apellido" />
+      <select id="asistencia">
+        <option value="Sí, asistiré con mucha alegría">Sí, asistiré</option>
+        <option value="Lamentablemente no podré asistir">No podré asistir</option>
+      </select>
+      <button type="button" class="btn-wa" onclick="enviarWhatsApp()">Confirmar por WhatsApp</button>
+    </section>
+
+  </main>
+
+  <script>
+    // 1. Leer pases desde la URL (?pases=1, ?pases=2, ?pases=libre)
+    const params = new URLSearchParams(window.location.search);
+    const pases = params.get("pases");
+    const elPases = document.getElementById("texto-pases");
+    if (pases === "1") elPases.textContent = "Invitación válida para ( 1 ) persona";
+    else if (pases === "2") elPases.textContent = "Invitación válida para ( 2 ) personas";
+    else elPases.textContent = "Invitación válida para (   ) personas";
+
+    // 2. Abrir sobre
+    function abrirInvitacion() {
+      document.getElementById("sobre-pantalla").classList.add("oculto");
+      if (!audioActivo) toggleMusica();
+    }
+
+    // 3. Música suave con Web Audio API
+    let audioCtx = null, timerMusica = null, audioActivo = false;
+    const notas = [261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 329.63, 349.23];
+    let idxNota = 0;
+
+    function toggleMusica() {
+      const btn = document.getElementById("btnMusica");
+      try {
+        if (!audioActivo) {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          audioActivo = true;
+          btn.textContent = "♪ Música: ON";
+          timerMusica = setInterval(() => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = notas[idxNota % notas.length];
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 1.1);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 1.15);
+            idxNota++;
+          }, 650);
+        } else {
+          clearInterval(timerMusica);
+          audioActivo = false;
+          btn.textContent = "♪ Música: OFF";
+        }
+      } catch (e) {}
+    }
+
+    // 4. Confirmación directa por WhatsApp (Perú +51)
+    function enviarWhatsApp() {
+      const nombre = document.getElementById("nombreInvitado").value.trim() || "Invitado(a)";
+      const estado = document.getElementById("asistencia").value;
+      const detallePases = pases === "1" ? "1 persona" : pases === "2" ? "2 personas" : "pase libre";
+      const texto = `Hola Jackelyn y Diego, soy ${nombre}. ${estado} (${detallePases}).`;
+      const url = `https://wa.me/51969423027?text=${encodeURIComponent(texto)}`;
+      window.open(url, "_blank", "noopener");
+    }
+  </script>
+</body>
+</html>
