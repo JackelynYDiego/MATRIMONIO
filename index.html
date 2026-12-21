@@ -5,523 +5,240 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jackelyn &amp; Diego — Nuestra Boda</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Libre+Baskerville:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --verde: #465732;
-      --verde-oscuro: #2c3820;
-      --verde-claro: #63774a;
+      --verde-oscuro: #2b361f;
       --dorado: #c2a05e;
-      --dorado-claro: #e2cb98;
-      --crema: #f8f4ea;
-      --marfil: #fffdf8;
-      --texto: #2a3025;
+      --crema: #f7f4ec;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
       font-family: 'Montserrat', sans-serif;
-      color: var(--texto);
-      line-height: 1.7;
+      background: var(--crema);
+      color: var(--verde-oscuro);
       overflow-x: hidden;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(194,160,94,.16), transparent 36%),
-        radial-gradient(circle at 88% 24%, rgba(70,87,50,.12), transparent 40%),
-        radial-gradient(circle at 50% 95%, rgba(194,160,94,.14), transparent 45%),
-        var(--crema);
     }
 
-    .amp {
-      font-family: 'Libre Baskerville', Georgia, serif;
-      font-style: normal;
-      font-weight: 600;
-      color: var(--dorado);
-    }
-    .script { font-family: 'Great Vibes', cursive; font-weight: 400; }
-    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
-
-    /* ================= SOBRE 3D INICIAL ================= */
-    #sobre-pantalla {
+    /* SOBRE CERRADO INICIAL CON TU DISEÑO 1 */
+    #sobre-overlay {
       position: fixed; inset: 0; z-index: 9999;
-      background:
-        radial-gradient(circle at 50% 25%, rgba(194,160,94,.22), transparent 55%),
-        linear-gradient(160deg, #3c4b2b 0%, #232d19 100%);
+      background: rgba(34, 43, 25, 0.92);
+      backdrop-filter: blur(6px);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 24px;
-      transition: opacity .85s cubic-bezier(.22,1,.36,1), visibility .85s ease, transform .85s cubic-bezier(.22,1,.36,1);
+      padding: 18px;
+      transition: opacity .8s ease, visibility .8s ease;
     }
-    #sobre-pantalla.abriendo .sobre-wrapper {
-      transform: translateY(-28px) scale(1.04);
+    #sobre-overlay.abierto .sobre-marco {
+      transform: translateY(-38px) scale(1.05);
       opacity: 0;
     }
-    #sobre-pantalla.oculto {
+    #sobre-overlay.oculto {
       opacity: 0; visibility: hidden; pointer-events: none;
     }
 
-    .sobre-wrapper {
-      perspective: 1200px;
-      width: min(390px, 92vw);
-      transition: transform .7s ease, opacity .7s ease;
-    }
-
-    .sobre-cuerpo {
+    .sobre-marco {
       position: relative;
-      height: 275px;
-      background: linear-gradient(180deg, #fbf8f1 0%, #efe7d5 100%);
-      border-radius: 14px;
-      border: 1.5px solid rgba(194,160,94,.75);
-      box-shadow: 0 30px 70px rgba(0,0,0,.45), inset 0 0 0 6px rgba(255,253,248,.65);
-      overflow: visible;
+      width: min(440px, 94vw);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 28px 70px rgba(0,0,0,.45);
+      border: 2px solid rgba(194,160,94,.75);
+      transition: transform .75s cubic-bezier(.22,1,.36,1), opacity .75s ease;
+    }
+    .sobre-marco img {
+      width: 100%; display: block;
+    }
+    .sello-sobre {
+      position: absolute; left: 50%; top: 54%; transform: translate(-50%, -50%);
+      background: linear-gradient(135deg, #d7bc7d, #987738);
+      color: #fff; border: 2px solid #fff7e3;
+      border-radius: 999px; padding: 14px 26px;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600;
+      letter-spacing: 1px; cursor: pointer;
+      box-shadow: 0 14px 30px rgba(0,0,0,.35);
+      animation: pulso 2.2s infinite;
+    }
+    @keyframes pulso {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.06); }
     }
 
-    /* Solapa superior animada */
-    .solapa {
-      position: absolute; top: 0; left: 0; right: 0; height: 155px;
-      transform-origin: top center;
-      transform-style: preserve-3d;
-      transition: transform .9s cubic-bezier(.22,1,.36,1);
-      z-index: 4;
+    /* CONTENEDOR DE LÁMINAS */
+    .escena {
+      max-width: 640px; margin: 0 auto; padding: 24px 14px 96px;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity .85s ease, transform .85s ease;
     }
-    .solapa svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 8px 14px rgba(0,0,0,.18)); }
-    #sobre-pantalla.abriendo .solapa {
-      transform: rotateX(172deg);
-      z-index: 1;
-    }
+    .escena.visible { opacity: 1; transform: translateY(0); }
 
-    /* Carta saliendo */
-    .carta-preview {
-      position: absolute; left: 16px; right: 16px; bottom: 14px; height: 225px;
-      background: var(--marfil);
-      border: 1px solid rgba(194,160,94,.6);
-      border-radius: 10px;
-      padding: 22px 18px;
-      text-align: center;
-      z-index: 2;
-      transition: transform .85s .25s cubic-bezier(.22,1,.36,1);
-      box-shadow: 0 10px 25px rgba(0,0,0,.12);
-    }
-    #sobre-pantalla.abriendo .carta-preview {
-      transform: translateY(-95px);
-    }
-
-    /* Dobleces inferiores */
-    .frente-sobre {
-      position: absolute; inset: 0; z-index: 3; pointer-events: none;
-      border-radius: 14px; overflow: hidden;
-    }
-    .frente-sobre svg { width: 100%; height: 100%; display: block; }
-
-    /* Sello de lacre J & D */
-    .sello-btn {
-      position: relative; z-index: 6;
-      margin: -34px auto 0;
-      width: 84px; height: 84px; border-radius: 50%;
-      border: 2px solid var(--dorado-claro);
-      background: radial-gradient(circle at 30% 30%, #e1c587, #9c7b3c 72%, #6d5323);
-      color: var(--marfil);
-      font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 700;
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 14px 28px rgba(0,0,0,.35), inset 0 2px 6px rgba(255,255,255,.35);
-      transition: transform .25s ease, box-shadow .25s ease;
-      animation: latido 2.4s ease-in-out infinite;
-    }
-    .sello-btn:hover { transform: scale(1.07); }
-    @keyframes latido {
-      0%, 100% { box-shadow: 0 14px 28px rgba(0,0,0,.35), 0 0 0 0 rgba(226,203,152,.45); }
-      50% { box-shadow: 0 14px 28px rgba(0,0,0,.35), 0 0 0 14px rgba(226,203,152,0); }
-    }
-
-    .texto-sobre {
-      text-align: center; margin-top: 22px; color: var(--dorado-claro);
-    }
-    .btn-abrir-sec {
-      margin-top: 12px;
-      background: transparent; color: var(--marfil);
-      border: 1px solid rgba(226,203,152,.7);
-      padding: 10px 26px; border-radius: 999px;
-      font-size: .82rem; letter-spacing: 2px; text-transform: uppercase;
-      cursor: pointer; transition: all .25s ease;
-    }
-    .btn-abrir-sec:hover { background: rgba(226,203,152,.16); }
-
-    /* ================= CONTENIDO PRINCIPAL ================= */
-    .contenedor {
-      max-width: 700px; margin: 0 auto; padding: 34px 18px 100px;
-      opacity: 0; transform: translateY(24px);
-      transition: opacity .9s ease, transform .9s ease;
-    }
-    .contenedor.visible { opacity: 1; transform: translateY(0); }
-
-    .tarjeta {
+    .lamina {
       position: relative;
-      background: linear-gradient(180deg, var(--marfil) 0%, #f9f5eb 100%);
-      border: 1px solid rgba(194,160,94,.55);
-      border-radius: 22px;
-      padding: 44px 26px;
-      margin-bottom: 28px;
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      box-shadow: 0 18px 45px rgba(43,54,31,.12);
+      opacity: 0; transform: translateY(32px) scale(.985);
+      transition: opacity .85s cubic-bezier(.22,1,.36,1), transform .85s cubic-bezier(.22,1,.36,1);
+    }
+    .lamina.in { opacity: 1; transform: translateY(0) scale(1); }
+    .lamina img { width: 100%; display: block; }
+
+    /* Pases dinámicos superpuestos sobre el arco verde */
+    .pase-overlay {
+      position: absolute; left: 0; right: 0; bottom: 5.5%;
       text-align: center;
-      box-shadow: 0 18px 45px rgba(44,56,32,.08), inset 0 0 0 8px rgba(255,255,255,.55);
-      opacity: 0; transform: translateY(34px);
-      transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1);
-    }
-    .tarjeta.reveal { opacity: 1; transform: translateY(0); }
-
-    .esquina-svg {
-      position: absolute; width: 78px; height: 78px; pointer-events: none; opacity: .85;
-    }
-    .esquina-tl { top: 6px; left: 6px; }
-    .esquina-tr { top: 6px; right: 6px; transform: scaleX(-1); }
-    .esquina-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
-    .esquina-br { bottom: 6px; right: 6px; transform: scale(-1); }
-
-    .kicker {
-      font-size: .74rem; letter-spacing: 3.2px; text-transform: uppercase;
-      color: var(--verde-claro); font-weight: 600;
-    }
-    h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.5rem, 8vw, 3.8rem);
-      color: var(--verde-oscuro); line-height: 1.05; margin: 12px 0 8px;
-    }
-    h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.8rem, 5vw, 2.35rem);
-      color: var(--verde-oscuro); margin-bottom: 8px;
+      font-size: clamp(1.1rem, 4.2vw, 1.65rem);
+      font-weight: 600;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0,0,0,.35);
+      pointer-events: none;
     }
 
-    .linea-oro {
-      width: 120px; height: 1px; margin: 18px auto;
-      background: linear-gradient(90deg, transparent, var(--dorado), transparent);
-    }
-
-    .datos-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 16px; margin: 22px 0; padding: 20px 10px;
-      border-top: 1px solid rgba(194,160,94,.4);
-      border-bottom: 1px solid rgba(194,160,94,.4);
-    }
-    .dato-item strong {
-      display: block; font-size: .72rem; letter-spacing: 2px;
-      color: var(--dorado); margin-bottom: 4px;
-    }
-
-    /* Arco verde con marco dorado interior */
-    .arco-tarjeta {
-      background: linear-gradient(170deg, #4f6239 0%, var(--verde-oscuro) 100%);
-      color: var(--marfil);
-      border-radius: 230px 230px 24px 24px;
-      padding: 58px 28px 42px;
-      box-shadow: 0 22px 48px rgba(44,56,32,.22);
-    }
-    .arco-borde {
-      border: 1px solid rgba(226,203,152,.55);
-      border-radius: 214px 214px 16px 16px;
-      padding: 36px 20px 28px;
-    }
-    .arco-tarjeta h2 {
-      font-family: 'Great Vibes', cursive; font-weight: 400;
-      font-size: clamp(2.8rem, 8vw, 3.7rem); color: var(--dorado-claro);
-    }
-    .pase-badge {
-      display: inline-block; margin-top: 18px;
-      padding: 10px 22px; border-radius: 999px;
-      border: 1px solid var(--dorado-claro);
-      background: rgba(255,253,248,.1);
-      font-weight: 600; letter-spacing: .5px;
-    }
-
-    /* Ilustración conejitos */
-    .conejitos { width: 145px; margin: 0 auto 10px; display: block; }
-
-    /* Paleta dress code */
-    .paleta { display: flex; justify-content: center; gap: 12px; margin: 16px 0; flex-wrap: wrap; }
-    .swatch {
-      width: 34px; height: 34px; border-radius: 50%;
-      border: 2px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,.12);
-    }
-
-    /* Cuentas bancarias */
-    .cuentas-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px; margin-top: 18px;
-    }
-    .cuenta-card {
-      background: #fff; border: 1px solid rgba(194,160,94,.45);
-      border-radius: 16px; padding: 18px; text-align: left;
+    /* Botones rápidos sobre cuentas (opcionales, discretos) */
+    .barra-cuentas {
+      display: flex; gap: 10px; padding: 12px 16px 18px; background: #fbf9f4;
+      border-top: 1px solid rgba(194,160,94,.35);
     }
     .btn-copiar {
-      margin-top: 10px; width: 100%;
-      background: transparent; color: var(--verde-oscuro);
-      border: 1px solid var(--dorado); border-radius: 8px;
-      padding: 8px; font-size: .78rem; font-weight: 600; cursor: pointer;
+      flex: 1; background: var(--verde); color: #fff; border: none;
+      border-radius: 10px; padding: 10px; font-size: .8rem; font-weight: 600;
+      cursor: pointer;
     }
-    .btn-copiar:hover { background: rgba(194,160,94,.14); }
 
-    /* Formulario RSVP */
-    input, select, textarea {
-      width: 100%; padding: 13px 15px; border-radius: 12px;
-      border: 1px solid rgba(194,160,94,.6); background: #fff;
-      font-family: inherit; font-size: .93rem; margin-bottom: 12px;
-      color: var(--texto);
+    /* RSVP WhatsApp al final */
+    .rsvp-box {
+      background: #fff; border: 1.5px solid rgba(194,160,94,.55);
+      border-radius: 18px; padding: 26px 20px; text-align: center;
+      box-shadow: 0 16px 38px rgba(43,54,31,.1);
+    }
+    .rsvp-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; margin-bottom: 6px; }
+    input, select {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid #cfc5ae; margin-top: 10px; font-family: inherit;
     }
     .btn-wa {
-      width: 100%; padding: 15px; border: none; border-radius: 14px;
-      background: linear-gradient(135deg, #25b863, #178a47);
-      color: #fff; font-size: .98rem; font-weight: 600; letter-spacing: .5px;
-      cursor: pointer; box-shadow: 0 12px 24px rgba(23,138,71,.25);
-      transition: transform .2s ease;
+      width: 100%; margin-top: 12px; padding: 14px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, #24b460, #168645);
+      color: #fff; font-weight: 600; font-size: .98rem; cursor: pointer;
     }
-    .btn-wa:hover { transform: translateY(-2px); }
 
-    /* Botón flotante música */
     .btn-musica {
-      position: fixed; right: 16px; bottom: 16px; z-index: 600;
-      background: var(--verde-oscuro); color: var(--dorado-claro);
+      position: fixed; right: 14px; bottom: 14px; z-index: 700;
+      background: var(--verde-oscuro); color: #f6e7c1;
       border: 1.5px solid var(--dorado); border-radius: 999px;
-      padding: 11px 18px; font-size: .82rem; font-weight: 600;
-      cursor: pointer; box-shadow: 0 10px 24px rgba(0,0,0,.22);
+      padding: 10px 16px; font-size: .82rem; font-weight: 600; cursor: pointer;
     }
-
     .toast {
-      position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%) translateY(20px);
-      background: var(--verde-oscuro); color: #fff; padding: 10px 18px;
-      border-radius: 999px; font-size: .84rem; opacity: 0; pointer-events: none;
-      transition: all .3s ease; z-index: 900;
+      position: fixed; left: 50%; bottom: 68px; transform: translateX(-50%) translateY(16px);
+      background: var(--verde-oscuro); color: #fff; padding: 9px 16px;
+      border-radius: 999px; font-size: .82rem; opacity: 0; transition: all .3s ease; z-index: 900;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
 
-  <!-- ================= SOBRE CERRADO 3D ================= -->
-  <div id="sobre-pantalla">
-    <div class="sobre-wrapper">
-      <div class="sobre-cuerpo">
-        <div class="solapa">
-          <svg viewBox="0 0 400 170" preserveAspectRatio="none">
-            <path d="M0,0 L400,0 L214,154 Q200,166 186,154 Z" fill="#465732" stroke="#c2a05e" stroke-width="3"/>
-          </svg>
-        </div>
-
-        <div class="carta-preview">
-          <p class="kicker">Con mucho amor</p>
-          <p class="serif" style="font-size:1.65rem;color:var(--verde-oscuro);margin-top:8px;">
-            Jackelyn <span class="amp">&amp;</span> Diego
-          </p>
-          <p style="font-size:.82rem;color:#6c7364;margin-top:6px;">Villa Illariy · Pachacamac</p>
-        </div>
-
-        <div class="frente-sobre">
-          <svg viewBox="0 0 400 275" preserveAspectRatio="none">
-            <polygon points="0,275 200,122 0,60" fill="#52653b" opacity=".95"/>
-            <polygon points="400,275 200,122 400,60" fill="#485934" opacity=".95"/>
-            <polygon points="0,275 400,275 200,135" fill="#3a4929"/>
-            <polyline points="0,60 200,135 400,60" fill="none" stroke="#c2a05e" stroke-width="2" opacity=".7"/>
-          </svg>
-        </div>
-      </div>
-
-      <button type="button" class="sello-btn" onclick="abrirInvitacion()" aria-label="Abrir sobre">
-        J<span class="amp" style="color:#fff8e6;margin:0 2px;">&amp;</span>D
-      </button>
-
-      <div class="texto-sobre">
-        <p style="font-size:.82rem;letter-spacing:2.4px;text-transform:uppercase;">Toca el sello para abrir</p>
-        <button type="button" class="btn-abrir-sec" onclick="abrirInvitacion()">Abrir invitación</button>
-      </div>
+  <!-- SOBRE CERRADO CON TU DISEÑO 1 -->
+  <div id="sobre-overlay">
+    <div class="sobre-marco">
+      <img src="sobre-historia.jpg" alt="Sobre Jackelyn y Diego" />
+      <button type="button" class="sello-sobre" onclick="abrirInvitacion()">Abrir invitación</button>
     </div>
   </div>
 
   <button type="button" class="btn-musica" id="btnMusica" onclick="toggleMusica()">♪ Música: OFF</button>
-  <div class="toast" id="toast">Copiado al portapapeles</div>
+  <div class="toast" id="toast">Copiado</div>
 
-  <!-- ================= INVITACIÓN PRINCIPAL ================= -->
-  <main class="contenedor" id="contenido">
+  <main class="escena" id="escena">
+    <!-- DISEÑO 2: PORTADA -->
+    <article class="lamina in">
+      <img src="portada-boda.jpg" alt="Jackelyn & Diego — 7 Marzo 2027" />
+    </article>
 
-    <!-- PORTADA -->
-    <section class="tarjeta reveal">
-      <svg class="esquina-svg esquina-tl" viewBox="0 0 100 100" fill="none">
-        <path d="M10,88 C10,32 32,10 88,10" stroke="#c2a05e" stroke-width="1.5"/>
-        <path d="M18,56 C28,36 46,24 68,20" stroke="#5d7246" stroke-width="1.4"/>
-        <ellipse cx="32" cy="34" rx="10" ry="5" transform="rotate(-35 32 34)" fill="#7d9364" opacity=".75"/>
-        <ellipse cx="52" cy="22" rx="10" ry="5" transform="rotate(-15 52 22)" fill="#7d9364" opacity=".75"/>
-        <circle cx="18" cy="18" r="3" fill="#c2a05e"/>
-      </svg>
-      <svg class="esquina-svg esquina-tr" viewBox="0 0 100 100" fill="none">
-        <path d="M10,88 C10,32 32,10 88,10" stroke="#c2a05e" stroke-width="1.5"/>
-        <ellipse cx="32" cy="34" rx="10" ry="5" transform="rotate(-35 32 34)" fill="#7d9364" opacity=".75"/>
-        <circle cx="18" cy="18" r="3" fill="#c2a05e"/>
-      </svg>
+    <!-- DISEÑO 3: ARCO VERDE + PASES DINÁMICOS -->
+    <article class="lamina">
+      <img src="arco-invitado.jpg" alt="Estás Invitado" />
+      <div class="pase-overlay" id="texto-pase">Invitación válida para ( &nbsp; ) personas</div>
+    </article>
 
-      <p class="kicker">Nos casamos</p>
-      <h1>Jackelyn <span class="amp">&amp;</span> Diego</h1>
-      <div class="linea-oro"></div>
-      <p class="serif" style="font-style:italic;font-size:1.25rem;color:#46523d;">
-        Después de compartir tantos momentos hermosos, historias y un camino lleno de amor, hemos decidido dar el paso más importante.
-      </p>
-
-      <div class="datos-grid">
-        <div class="dato-item">
-          <strong>FECHA</strong>
-          Domingo 7 de Marzo, 2027
-        </div>
-        <div class="dato-item">
-          <strong>HORA</strong>
-          4:30 pm (hora exacta)
-        </div>
-        <div class="dato-item">
-          <strong>LUGAR</strong>
-          Villa Illariy, Pachacamac
-        </div>
+    <!-- DISEÑO 4: VESTIMENTA + CUENTAS + COPIAR -->
+    <article class="lamina">
+      <img src="vestimenta-cuentas.jpg" alt="Código de Vestimenta y Cuentas" />
+      <div class="barra-cuentas">
+        <button type="button" class="btn-copiar" onclick="copiar('19121725314060', 'Cuenta BCP copiada')">Copiar BCP</button>
+        <button type="button" class="btn-copiar" onclick="copiar('8983430245017', 'Cuenta Interbank copiada')">Copiar Interbank</button>
       </div>
+    </article>
 
-      <p style="font-size:.82rem;letter-spacing:1.2px;color:#66705c;">
-        01/11/2020 · 06/03/2021 · 06/03/2026 · 07/03/2027
-      </p>
-    </section>
-
-    <!-- ARCO DE PASES + CONEJITOS -->
-    <section class="tarjeta arco-tarjeta">
-      <div class="arco-borde">
-        <svg class="conejitos" viewBox="0 0 180 100" fill="none">
-          <!-- Conejo 1 -->
-          <ellipse cx="64" cy="70" rx="22" ry="18" fill="#faf6ee"/>
-          <ellipse cx="56" cy="34" rx="5.5" ry="20" transform="rotate(-10 56 34)" fill="#faf6ee"/>
-          <ellipse cx="69" cy="35" rx="5.5" ry="20" transform="rotate(8 69 35)" fill="#faf6ee"/>
-          <circle cx="64" cy="56" r="14" fill="#faf6ee"/>
-          <circle cx="60" cy="55" r="1.8" fill="#2c3820"/>
-          <circle cx="69" cy="55" r="1.8" fill="#2c3820"/>
-          <path d="M56,74 Q64,80 73,74" stroke="#c2a05e" stroke-width="2.2" stroke-linecap="round"/>
-          <!-- Conejo 2 -->
-          <ellipse cx="116" cy="70" rx="22" ry="18" fill="#efe5d1"/>
-          <ellipse cx="110" cy="35" rx="5.5" ry="20" transform="rotate(-8 110 35)" fill="#efe5d1"/>
-          <ellipse cx="123" cy="34" rx="5.5" ry="20" transform="rotate(10 123 34)" fill="#efe5d1"/>
-          <circle cx="116" cy="56" r="14" fill="#efe5d1"/>
-          <circle cx="111" cy="55" r="1.8" fill="#2c3820"/>
-          <circle cx="120" cy="55" r="1.8" fill="#2c3820"/>
-          <circle cx="90" cy="72" r="5" fill="#e2cb98"/>
-        </svg>
-
-        <p class="kicker" style="color:var(--dorado-claro);">Con cariño</p>
-        <h2>Estás Invitado</h2>
-        <p style="font-size:.94rem;color:#f3efe4;max-width:460px;margin:8px auto 0;">
-          Velada para adultos. «Se busca gente con poca vergüenza y muchas ganas de bailar para evento de alto riesgo.»
-        </p>
-        <div class="pase-badge" id="texto-pases">Invitación válida para ( &nbsp; ) personas</div>
-      </div>
-    </section>
-
-    <!-- VESTIMENTA Y REGALOS -->
-    <section class="tarjeta">
-      <p class="kicker">Detalles</p>
-      <h2>Código de Vestimenta</h2>
-      <p class="serif" style="font-size:1.5rem;">Formal <span class="amp">&amp;</span> elegante</p>
-      <div class="paleta">
-        <span class="swatch" style="background:#465732;" title="Verde olivo"></span>
-        <span class="swatch" style="background:#2c3820;" title="Bosque"></span>
-        <span class="swatch" style="background:#c2a05e;" title="Dorado"></span>
-        <span class="swatch" style="background:#f5f0e4;" title="Crema"></span>
-      </div>
-      <p style="font-size:.92rem;color:#55604c;">
-        Caballero: Terno · Dama: Vestido. El blanco es exclusivo de la novia; tonos claros en caballeros, para el novio.
-      </p>
-
-      <div class="linea-oro"></div>
-
-      <h2>Un Detalle con Cariño</h2>
-      <p style="font-size:.9rem;color:#55604c;">Tu presencia es nuestro mejor regalo; si deseas obsequiarnos algo:</p>
-
-      <div class="cuentas-grid">
-        <div class="cuenta-card">
-          <strong style="color:var(--verde-oscuro);">BCP</strong>
-          <p style="font-size:.86rem;margin-top:6px;">Cuenta: 19121725314060<br>CCI: 00219112172531406051</p>
-          <button type="button" class="btn-copiar" onclick="copiar('19121725314060', 'Cuenta BCP copiada')">Copiar BCP</button>
-        </div>
-        <div class="cuenta-card">
-          <strong style="color:var(--verde-oscuro);">INTERBANK</strong>
-          <p style="font-size:.86rem;margin-top:6px;">Cuenta: 8983430245017<br>CCI: 00389801343024501743</p>
-          <button type="button" class="btn-copiar" onclick="copiar('8983430245017', 'Cuenta Interbank copiada')">Copiar Interbank</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONFIRMACIÓN RSVP -->
-    <section class="tarjeta">
-      <p class="kicker">RSVP</p>
-      <h2>Confirmar Asistencia</h2>
-      <p style="font-size:.9rem;color:#55604c;margin-bottom:16px;">
-        Envío directo por WhatsApp al <strong>969 423 027</strong>
-      </p>
-      <input type="text" id="nombreInvitado" placeholder="Tu nombre y apellido" />
-      <select id="asistencia">
+    <!-- CONFIRMACIÓN POR WHATSAPP -->
+    <section class="lamina rsvp-box">
+      <h3>Confirmar Asistencia</h3>
+      <p style="font-size:.88rem;color:#525d48;">Envío directo a WhatsApp <strong>969 423 027</strong></p>
+      <input type="text" id="nombre" placeholder="Tu nombre y apellido" />
+      <select id="estado">
         <option value="Sí, asistiré con mucha alegría">Sí, asistiré</option>
         <option value="Lamentablemente no podré asistir">No podré asistir</option>
       </select>
-      <textarea id="mensajeExtra" rows="2" placeholder="Alguna canción o mensaje para los novios (opcional)"></textarea>
       <button type="button" class="btn-wa" onclick="enviarWhatsApp()">Confirmar por WhatsApp</button>
     </section>
-
   </main>
 
   <script>
-    // Pases dinámicos desde URL (?pases=1, ?pases=2, ?pases=libre)
     const params = new URLSearchParams(window.location.search);
     const pases = (params.get("pases") || "").toLowerCase();
-    const elPases = document.getElementById("texto-pases");
-    if (pases === "1") elPases.textContent = "Invitación válida para ( 1 ) persona";
-    else if (pases === "2") elPases.textContent = "Invitación válida para ( 2 ) personas";
-    else elPases.textContent = "Invitación válida para (   ) personas";
+    const elPase = document.getElementById("texto-pase");
+    if (pases === "1") elPase.textContent = "Invitación válida para ( 1 ) persona";
+    else if (pases === "2") elPase.textContent = "Invitación válida para ( 2 ) personas";
+    else elPase.textContent = "Invitación válida para (   ) personas";
 
-    // Toast
     function mostrarToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2200);
+      setTimeout(() => t.classList.remove("show"), 2000);
     }
 
-    function copiar(texto, msg) {
-      navigator.clipboard?.writeText(texto).catch(() => {});
+    function copiar(num, msg) {
+      navigator.clipboard?.writeText(num).catch(() => {});
       mostrarToast(msg);
     }
 
-    // Abrir sobre con animación 3D
-    let yaAbierto = false;
+    let abierto = false;
     function abrirInvitacion() {
-      if (yaAbierto) return;
-      yaAbierto = true;
-      const sobre = document.getElementById("sobre-pantalla");
-      const cont = document.getElementById("contenido");
-      sobre.classList.add("abriendo");
+      if (abierto) return;
+      abierto = true;
+      const ov = document.getElementById("sobre-overlay");
+      const esc = document.getElementById("escena");
+      ov.classList.add("abierto");
       if (!audioActivo) toggleMusica();
       setTimeout(() => {
-        sobre.classList.add("oculto");
-        cont.classList.add("visible");
-        activarScrollReveal();
+        ov.classList.add("oculto");
+        esc.classList.add("visible");
+        activarReveal();
       }, 650);
     }
 
-    // Animaciones al hacer scroll
-    function activarScrollReveal() {
-      const tarjetas = document.querySelectorAll(".tarjeta");
-      const obs = new IntersectionObserver((entries) => {
+    function activarReveal() {
+      const items = document.querySelectorAll(".lamina");
+      const io = new IntersectionObserver((entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) {
-            e.target.classList.add("reveal");
-            obs.unobserve(e.target);
+            e.target.classList.add("in");
+            io.unobserve(e.target);
           }
         });
-      }, { threshold: 0.14 });
-      tarjetas.forEach((t) => obs.observe(t));
+      }, { threshold: 0.12 });
+      items.forEach((el) => io.observe(el));
     }
 
-    // Música suave sintetizada
-    let audioCtx = null, timerMusica = null, audioActivo = false, idxNota = 0;
+    let audioCtx = null, timer = null, audioActivo = false, idx = 0;
     const notas = [261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 329.63, 349.23];
-
     function toggleMusica() {
       const btn = document.getElementById("btnMusica");
       try {
@@ -530,33 +247,31 @@
           if (audioCtx.state === "suspended") audioCtx.resume();
           audioActivo = true;
           btn.textContent = "♪ Música: ON";
-          timerMusica = setInterval(() => {
+          timer = setInterval(() => {
             const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
+            const g = audioCtx.createGain();
             osc.type = "sine";
-            osc.frequency.value = notas[idxNota % notas.length];
-            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.08);
-            gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 1.2);
-            osc.connect(gain); gain.connect(audioCtx.destination);
-            osc.start(); osc.stop(audioCtx.currentTime + 1.25);
-            idxNota++;
+            osc.frequency.value = notas[idx % notas.length];
+            g.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.08);
+            g.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 1.15);
+            osc.connect(g); g.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 1.2);
+            idx++;
           }, 680);
         } else {
-          clearInterval(timerMusica);
+          clearInterval(timer);
           audioActivo = false;
           btn.textContent = "♪ Música: OFF";
         }
       } catch (e) {}
     }
 
-    // Confirmación directa por WhatsApp
     function enviarWhatsApp() {
-      const nombre = document.getElementById("nombreInvitado").value.trim() || "Invitado(a)";
-      const estado = document.getElementById("asistencia").value;
-      const extra = document.getElementById("mensajeExtra").value.trim();
+      const nombre = document.getElementById("nombre").value.trim() || "Invitado(a)";
+      const estado = document.getElementById("estado").value;
       const detalle = pases === "1" ? "1 persona" : pases === "2" ? "2 personas" : "pase libre";
-      const texto = `Hola Jackelyn y Diego, soy ${nombre}. ${estado} (${detalle}).${extra ? " Mensaje: " + extra : ""}`;
+      const texto = `Hola Jackelyn y Diego, soy ${nombre}. ${estado} (${detalle}).`;
       window.open(`https://wa.me/51969423027?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
     }
   </script>
